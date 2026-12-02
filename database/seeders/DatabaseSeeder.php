@@ -27,11 +27,11 @@ class DatabaseSeeder extends Seeder
     public static function copySeedImage(string $sourceRelativeToResourcesImg, string $destRelativeToPublicDisk): void
     {
         $source = resource_path('img/' . $sourceRelativeToResourcesImg);
-        if (!file_exists($source)) {
+        $dest = storage_path('app/public/' . $destRelativeToPublicDisk);
+        if (!file_exists($source) || file_exists($dest)) { // keep images already uploaded there
             return;
         }
 
-        $dest = storage_path('app/public/' . $destRelativeToPublicDisk);
         $destDir = dirname($dest);
         if (!is_dir($destDir)) {
             mkdir($destDir, 0755, true);
@@ -40,8 +40,15 @@ class DatabaseSeeder extends Seeder
         copy($source, $dest);
     }
 
+    /** True when a table has no rows at all, counting soft-deleted ones. */
+    private static function isEmpty(string $model): bool
+    {
+        return $model::withoutGlobalScopes()->doesntExist();
+    }
+
     /**
-     * Seed the application's database.
+     * Seed the application's database. Safe to re-run: existing users and settings are kept,
+     * and content is only added to tables that are empty, so admin edits are never overwritten.
      */
     public function run(): void
     {
@@ -49,32 +56,37 @@ class DatabaseSeeder extends Seeder
         $this->call(RolesAndPermissionsSeeder::class);
 
         // ──── SEO Data ────
-        $this->call(SeoDataSeeder::class);
+        if (self::isEmpty(\App\Models\SeoData::class)) {
+            $this->call(SeoDataSeeder::class);
+        }
 
         // ──── Users ────
-        $admin = User::create([
+        $admin = User::firstOrCreate(['email' => 'robertgicheha3@gmail.com'], [
             'name' => 'Robert Gicheha',
-            'email' => 'robertgicheha3@gmail.com',
             'password' => Hash::make('Admin@123'),
             'email_verified_at' => now(),
         ]);
-        $admin->assignRole('superadmin');
+        if ($admin->roles()->doesntExist()) {
+            $admin->assignRole('superadmin');
+        }
 
-        $editor = User::create([
+        $editor = User::firstOrCreate(['email' => 'editor@omniviatech.com'], [
             'name' => 'Editor',
-            'email' => 'editor@omniviatech.com',
             'password' => Hash::make('password'),
             'email_verified_at' => now(),
         ]);
-        $editor->assignRole('editor');
+        if ($editor->roles()->doesntExist()) {
+            $editor->assignRole('editor');
+        }
 
-        $user = User::create([
+        $user = User::firstOrCreate(['email' => 'john@example.com'], [
             'name' => 'John Doe',
-            'email' => 'john@example.com',
             'password' => Hash::make('password'),
             'email_verified_at' => now(),
         ]);
-        $user->assignRole('user');
+        if ($user->roles()->doesntExist()) {
+            $user->assignRole('user');
+        }
 
         // ──── Settings ────
         $settings = [
@@ -112,6 +124,9 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($settings as $s) {
+            if (Setting::where('key', $s['key'])->exists()) {
+                continue;
+            }
             Setting::set($s['key'], $s['value'], $s['group'], $s['type']);
         }
 
@@ -226,7 +241,7 @@ class DatabaseSeeder extends Seeder
         self::copySeedImage('tech-closeup.webp', 'images/slider-3.webp');
         self::copySeedImage('tech-image.webp', 'images/slider-4.webp');
 
-        foreach ($sliders as $s) {
+        foreach (self::isEmpty(Slider::class) ? $sliders : [] as $s) {
             Slider::create($s);
         }
 
@@ -239,15 +254,19 @@ class DatabaseSeeder extends Seeder
             ['label' => 'Uptime Guarantee',    'number' => 99,  'suffix' => '%',  'icon' => 'shield-check','is_visible' => true, 'order' => 5],
         ];
 
-        foreach ($counters as $c) {
+        foreach (self::isEmpty(CounterItem::class) ? $counters : [] as $c) {
             CounterItem::create($c);
         }
 
         // ──── Services (handled by dedicated seeder) ────
-        $this->call(ServicesSeeder::class);
+        if (self::isEmpty(Service::class)) {
+            $this->call(ServicesSeeder::class);
+        }
 
         // ──── Products (handled by dedicated seeder) ────
-        $this->call(ProductSeeder::class);
+        if (self::isEmpty(Product::class)) {
+            $this->call(ProductSeeder::class);
+        }
 
         // ──── Clients ────
         // NOTE: Parkrose, Frarega and Smartech have no matching logo asset in
@@ -277,15 +296,15 @@ class DatabaseSeeder extends Seeder
         self::copySeedImage('clients/Nexera.webp', 'images/clients/nexxear.webp');
         self::copySeedImage('clients/Magnate Digital.webp', 'images/clients/magnate.webp');
 
-        foreach ($clients as $c) {
+        foreach (self::isEmpty(Client::class) ? $clients : [] as $c) {
             Client::create($c);
         }
 
         // ──── FAQ Categories & FAQs ────
-        $generalCat = FaqCategory::create(['name' => 'General', 'slug' => 'general', 'order' => 1]);
-        $techCat    = FaqCategory::create(['name' => 'Technical', 'slug' => 'technical', 'order' => 2]);
-        $pricingCat = FaqCategory::create(['name' => 'Pricing & Billing', 'slug' => 'pricing-billing', 'order' => 3]);
-        $supportCat = FaqCategory::create(['name' => 'Support', 'slug' => 'support', 'order' => 4]);
+        $generalCat = FaqCategory::firstOrCreate(['slug' => 'general'], ['name' => 'General', 'order' => 1]);
+        $techCat    = FaqCategory::firstOrCreate(['slug' => 'technical'], ['name' => 'Technical', 'order' => 2]);
+        $pricingCat = FaqCategory::firstOrCreate(['slug' => 'pricing-billing'], ['name' => 'Pricing & Billing', 'order' => 3]);
+        $supportCat = FaqCategory::firstOrCreate(['slug' => 'support'], ['name' => 'Support', 'order' => 4]);
 
         $faqs = [
             ['faq_category_id' => $generalCat->id, 'question' => 'What services does OmniviaTech offer?',              'answer' => 'We offer web development, mobile app development, cloud & infrastructure, AI & data analytics, cybersecurity, and IT consulting. Each service is fully customisable to your business needs.', 'is_visible' => true, 'order' => 1],
@@ -300,7 +319,7 @@ class DatabaseSeeder extends Seeder
             ['faq_category_id' => $supportCat->id, 'question' => 'How do I report a bug or request a feature?',      'answer' => 'You can reach our support team via the in-app chat, email support@omniviatech.com, or our client portal. Critical issues receive a response within 1 hour during business days.', 'is_visible' => true, 'order' => 2],
         ];
 
-        foreach ($faqs as $f) {
+        foreach (self::isEmpty(Faq::class) ? $faqs : [] as $f) {
             Faq::create($f);
         }
 
@@ -310,9 +329,8 @@ class DatabaseSeeder extends Seeder
         $cmsProduct  = Product::where('slug', 'tillpilot')->first();
         $chatProduct = Product::where('slug', 'chatshop')->first();
 
-        $starterBundle = Bundle::create([
+        $starterBundle = Bundle::withTrashed()->firstOrCreate(['slug' => 'digital-starter-pack'], [
             'name'              => 'Digital Starter Pack',
-            'slug'              => 'digital-starter-pack',
             'short_description' => 'Everything you need to start selling online — website, M-Pesa invoicing and WhatsApp commerce bundled at a special rate.',
             'description'       => '<p>Get online fast with our curated starter bundle. Includes a custom-built website, TillPilot for M-Pesa invoicing and reconciliation, and ChatShop for selling on WhatsApp. Contact us for pricing and a personalized quote.</p>',
             'price'             => null,
@@ -323,17 +341,16 @@ class DatabaseSeeder extends Seeder
             'order'             => 1,
         ]);
 
-        if ($webService && $cmsProduct) {
+        if ($starterBundle->wasRecentlyCreated && $webService && $cmsProduct) {
             BundleItem::create(['bundle_id' => $starterBundle->id, 'bundleable_type' => Service::class, 'bundleable_id' => $webService->id, 'quantity' => 1]);
             BundleItem::create(['bundle_id' => $starterBundle->id, 'bundleable_type' => Product::class, 'bundleable_id' => $cmsProduct->id,  'quantity' => 1]);
         }
-        if ($chatProduct) {
+        if ($starterBundle->wasRecentlyCreated && $chatProduct) {
             BundleItem::create(['bundle_id' => $starterBundle->id, 'bundleable_type' => Product::class, 'bundleable_id' => $chatProduct->id, 'quantity' => 1]);
         }
 
-        $enterpriseBundle = Bundle::create([
+        $enterpriseBundle = Bundle::withTrashed()->firstOrCreate(['slug' => 'enterprise-growth-suite'], [
             'name'              => 'Enterprise Growth Suite',
-            'slug'              => 'enterprise-growth-suite',
             'short_description' => 'Complete retail operations suite — multi-branch POS, owner dashboards, KRA eTIMS compliance and ongoing consulting.',
             'description'       => '<p>Our most comprehensive bundle for enterprises ready to dominate their market. Combines our top products with premium services for an end-to-end digital strategy. Contact us for a customized enterprise quote.</p>',
             'price'             => null,
@@ -436,7 +453,7 @@ class DatabaseSeeder extends Seeder
             self::copySeedImage("tech{$i}.webp", "blog/tech{$i}.webp");
         }
 
-        foreach ($blogPosts as $post) {
+        foreach (self::isEmpty(Blog::class) ? $blogPosts : [] as $post) {
             Blog::create($post);
         }
 
@@ -508,12 +525,14 @@ class DatabaseSeeder extends Seeder
             ],
         ];
 
-        foreach ($reviews as $r) {
+        foreach (self::isEmpty(\App\Models\Review::class) ? $reviews : [] as $r) {
             \App\Models\Review::create($r);
         }
 
         // ──── Packages ────
-        $this->call(PackageSeeder::class);
+        if (self::isEmpty(\App\Models\Package::class)) {
+            $this->call(PackageSeeder::class);
+        }
 
         $this->command->info('🚀 OmniviaTech database seeded successfully!');
         $this->command->info('   Admin login: robertgicheha3@gmail.com / Admin@123');

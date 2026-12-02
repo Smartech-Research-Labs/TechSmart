@@ -56,13 +56,13 @@ class RolesAndPermissionsSeeder extends Seeder
         ];
 
         foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission]);
+            Permission::firstOrCreate(['name' => $permission]);
         }
 
         // Create roles and assign permissions
-        $userRole = Role::create(['name' => 'user']);
+        $userRole = Role::firstOrCreate(['name' => 'user']);
 
-        $editorRole = Role::create(['name' => 'editor']);
+        $editorRole = Role::firstOrCreate(['name' => 'editor']);
         $editorRole->givePermissionTo([
             'manage cms',
             'manage pages',
@@ -78,7 +78,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'use ai-assistant',
         ]);
 
-        $adminRole = Role::create(['name' => 'admin']);
+        $adminRole = Role::firstOrCreate(['name' => 'admin']);
         $adminRole->givePermissionTo([
             'manage cms',
             'manage pages',
@@ -99,7 +99,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'use ai-assistant',
         ]);
 
-        $superadminRole = Role::create(['name' => 'superadmin']);
+        $superadminRole = Role::firstOrCreate(['name' => 'superadmin']);
         $superadminRole->givePermissionTo(Permission::all());
 
         $this->command->info('Roles and permissions created successfully!');
