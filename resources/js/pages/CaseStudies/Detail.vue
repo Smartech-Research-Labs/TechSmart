@@ -110,6 +110,10 @@
               <div class="prose prose-sm max-w-none prose-p:text-muted-foreground" v-html="caseStudy.results"></div>
             </div>
 
+            <div class="bg-muted/30 border border-border rounded-xl p-6 mb-10">
+              <h2 class="text-lg font-bold text-foreground mb-2">About this project</h2>
+              <p class="text-sm text-muted-foreground leading-relaxed">At OmniviaTech we design and build practical software for Kenyan and African businesses. This project reflects our focus on understanding the business need, choosing the right technology, and shipping a reliable solution with measurable outcomes. From custom websites and business systems to integrations and support, our team partners with clients from discovery through launch and beyond.</p>
+            </div>
             <!-- Main Content -->
             <div v-if="caseStudy.content" class="prose prose-sm max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-primary prose-strong:text-foreground mb-10" v-html="caseStudy.content"></div>
 

@@ -94,6 +94,52 @@
     <PageProcess />
 
     <!-- ═══════════════ CTA ═══════════════ -->
+    <!-- SEO / depth content -->
+    <section class="py-14 md:py-20 bg-background">
+      <div class="container mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center mb-10">
+          <p class="text-primary text-xs font-semibold tracking-widest uppercase mb-3">How We Work</p>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground leading-tight mb-4">Real projects. Measurable business results.</h2>
+          <p class="text-muted-foreground text-sm leading-relaxed">Our case studies show how OmniviaTech helps Kenyan and African businesses solve real problems with practical technology. We build websites, web apps, mobile apps, online stores, business systems, and integrations that are designed around clear goals like more leads, faster operations, better customer experience, and reliable reporting.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+          <div class="bg-card border border-border rounded-xl p-6">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-sm font-bold mb-4">1</div>
+            <h3 class="text-base font-semibold text-foreground mb-2">Understand the problem</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">We start with your business goals, users, and current challenges. That helps us define the right scope, success metrics, and technical approach before development begins.</p>
+          </div>
+          <div class="bg-card border border-border rounded-xl p-6">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-sm font-bold mb-4">2</div>
+            <h3 class="text-base font-semibold text-foreground mb-2">Build the right solution</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">From custom websites and CRM/ERP systems to M-Pesa integrations, dashboards, and automation, we build solutions that fit how your team works and what your customers need.</p>
+          </div>
+          <div class="bg-card border border-border rounded-xl p-6">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center text-sm font-bold mb-4">3</div>
+            <h3 class="text-base font-semibold text-foreground mb-2">Launch and improve</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">After launch, we measure performance, fix gaps, and improve the product. The result is not just a delivered project, but a system that keeps supporting business growth.</p>
+          </div>
+        </div>
+        <div class="max-w-5xl mx-auto mt-10 grid md:grid-cols-2 gap-8 items-start">
+          <div>
+            <h3 class="text-xl font-bold text-foreground mb-3">What our case studies cover</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed mb-4">Each case study explains the client challenge, the solution we implemented, the technologies used, and the outcome. You will find projects across web development, e-commerce, business systems, integrations, and digital growth.</p>
+            <ul class="space-y-2 text-sm text-muted-foreground">
+              <li class="flex items-start gap-2"><span class="text-primary mt-0.5">&#8226;</span><span>Custom websites and web apps built for speed, SEO, and conversions.</span></li>
+              <li class="flex items-start gap-2"><span class="text-primary mt-0.5">&#8226;</span><span>Business systems that automate manual work and improve visibility.</span></li>
+              <li class="flex items-start gap-2"><span class="text-primary mt-0.5">&#8226;</span><span>Integrations with M-Pesa, eTIMS, CRMs, and third-party APIs.</span></li>
+              <li class="flex items-start gap-2"><span class="text-primary mt-0.5">&#8226;</span><span>Ongoing support, performance improvements, and security updates.</span></li>
+            </ul>
+          </div>
+          <div class="bg-muted/40 border border-border rounded-xl p-6">
+            <h3 class="text-xl font-bold text-foreground mb-3">Industries we work with</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed mb-4">We work with startups, SMEs, and growing organizations across Kenya and beyond. Our team adapts the solution to the industry, workflow, and customer journey.</p>
+            <div class="flex flex-wrap gap-2">
+              <span v-for="ind in (industries.length ? industries : ['Finance', 'Healthcare', 'Education', 'Retail', 'Logistics', 'Professional Services'])" :key="'ind-'+ind" class="px-3 py-1.5 text-xs font-medium bg-card border border-border rounded-full text-muted-foreground">{{ ind }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <PageSplit v-bind="splitBlock" />
 
     <PageImageCards v-bind="cardsBlock" />

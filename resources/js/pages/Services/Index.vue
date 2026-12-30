@@ -1,6 +1,6 @@
-﻿<template>
+<template>
   <PublicLayout>
-    <!-- ═══════════════ HERO ═══════════════ -->
+    <!-- --------------- HERO --------------- -->
     <section class="relative py-16 md:py-24 overflow-hidden">
       <div class="absolute inset-0 z-0">
         <img :src="s.hero_bg_image || heroLaptopDark" alt="" class="w-full h-full object-cover" />
@@ -22,7 +22,7 @@
 
     <PageBento v-bind="bentoBlock" />
 
-    <!-- ═══════════════ WHY CHOOSE US ═══════════════ -->
+    <!-- --------------- WHY CHOOSE US --------------- -->
     <section class="py-14 md:py-20">
       <div class="container mx-auto px-6">
         <div class="text-center max-w-2xl mx-auto mb-12">
@@ -32,32 +32,32 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="bg-card border border-border rounded-xl p-6 hover:shadow-lg transition-all">
-            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="🏆" /></div>
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="??" /></div>
             <h3 class="text-sm font-bold text-foreground mb-2">Proven Track Record</h3>
             <p class="text-muted-foreground text-xs leading-relaxed">Over 500 projects delivered successfully across 15+ countries, serving clients ranging from startups to Fortune 500 enterprises.</p>
           </div>
           <div class="bg-card border border-border rounded-xl p-6 hover:shadow-lg transition-all">
-            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="👥" /></div>
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="??" /></div>
             <h3 class="text-sm font-bold text-foreground mb-2">Expert Team</h3>
             <p class="text-muted-foreground text-xs leading-relaxed">Our team of 50+ certified engineers, architects, and consultants bring deep expertise in cutting-edge technologies and industry best practices.</p>
           </div>
           <div class="bg-card border border-border rounded-xl p-6 hover:shadow-lg transition-all">
-            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="⚡" /></div>
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="?" /></div>
             <h3 class="text-sm font-bold text-foreground mb-2">Agile Delivery</h3>
             <p class="text-muted-foreground text-xs leading-relaxed">We use agile methodologies to deliver solutions faster, with iterative development cycles that ensure your project stays on time and on budget.</p>
           </div>
           <div class="bg-card border border-border rounded-xl p-6 hover:shadow-lg transition-all">
-            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="🔒" /></div>
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="??" /></div>
             <h3 class="text-sm font-bold text-foreground mb-2">Security First</h3>
             <p class="text-muted-foreground text-xs leading-relaxed">Every solution we build follows industry-standard security practices, including OWASP guidelines, regular audits, and compliance with data protection regulations.</p>
           </div>
           <div class="bg-card border border-border rounded-xl p-6 hover:shadow-lg transition-all">
-            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="📈" /></div>
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="??" /></div>
             <h3 class="text-sm font-bold text-foreground mb-2">Scalable Solutions</h3>
             <p class="text-muted-foreground text-xs leading-relaxed">Our solutions are designed to grow with your business, from initial MVP to enterprise-scale deployments handling millions of users.</p>
           </div>
           <div class="bg-card border border-border rounded-xl p-6 hover:shadow-lg transition-all">
-            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="🤝" /></div>
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4"><PageIcon icon="??" /></div>
             <h3 class="text-sm font-bold text-foreground mb-2">Dedicated Support</h3>
             <p class="text-muted-foreground text-xs leading-relaxed">24/7 support with dedicated account managers, ensuring you have expert assistance whenever you need it throughout your project lifecycle.</p>
           </div>
@@ -65,7 +65,7 @@
       </div>
     </section>
 
-    <!-- ═══════════════ OUR PROCESS ═══════════════ -->
+    <!-- --------------- OUR PROCESS --------------- -->
     <section class="py-14 md:py-20 bg-muted/30">
       <div class="container mx-auto px-6">
         <div class="text-center max-w-2xl mx-auto mb-12">
@@ -98,7 +98,7 @@
       </div>
     </section>
 
-    <!-- ═══════════════ IMAGE LEFT + TEXT RIGHT ═══════════════ -->
+    <!-- --------------- IMAGE LEFT + TEXT RIGHT --------------- -->
     <section class="py-14 md:py-20">
       <div class="container mx-auto px-6">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
@@ -118,7 +118,7 @@
       </div>
     </section>
 
-    <!-- ═══════════════ CATEGORY FILTER ═══════════════ -->
+    <!-- --------------- CATEGORY FILTER --------------- -->
     <section class="py-3 bg-background border-y border-border sticky top-16 z-30">
       <div class="container mx-auto px-6">
         <div class="flex flex-wrap gap-2">
@@ -128,7 +128,7 @@
       </div>
     </section>
 
-    <!-- ═══════════════ SERVICE CARDS (4 per row, smaller) ═══════════════ -->
+    <!-- --------------- SERVICE CARDS (4 per row, smaller) --------------- -->
     <section class="py-14 md:py-20 bg-muted/30">
       <div class="container mx-auto px-6">
         <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -150,7 +150,7 @@
                 <router-link v-for="service in groupedServices[group]" :key="service.id" :to="`/services/${service.slug}`" class="group bg-card border border-border rounded-xl overflow-hidden hover:border-primary/30 hover:shadow-lg transition-all">
                   <div class="aspect-[4/3] bg-muted overflow-hidden relative">
                     <img v-if="getServiceImage(service)" :src="getServiceImage(service)" :alt="service.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <div v-else class="w-full h-full flex items-center justify-center"><PageIcon icon="💡" /></div>
+                    <div v-else class="w-full h-full flex items-center justify-center"><PageIcon icon="??" /></div>
                     <span class="absolute top-2 left-2 px-2 py-0.5 bg-primary/90 text-white text-[10px] font-medium rounded">{{ service.category }}</span>
                     <div class="absolute top-2 right-2 z-10" @click.prevent><WishlistButton type="App\\Models\\Service" :item-id="service.id" /></div>
                   </div>
@@ -169,7 +169,7 @@
                 <div class="aspect-[4/3] bg-muted overflow-hidden relative">
                   <img v-if="getServiceImage(service)" :src="getServiceImage(service)" :alt="service.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <img v-else-if="service.image_url" :src="service.image_url" :alt="service.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div v-else class="w-full h-full flex items-center justify-center"><PageIcon icon="💡" /></div>
+                  <div v-else class="w-full h-full flex items-center justify-center"><PageIcon icon="??" /></div>
                   <span class="absolute top-2 left-2 px-2 py-0.5 bg-primary/90 text-white text-[10px] font-medium rounded">{{ service.category }}</span>
                   <div class="absolute top-2 right-2 z-10" @click.prevent><WishlistButton type="App\\Models\\Service" :item-id="service.id" /></div>
                 </div>
@@ -190,7 +190,7 @@
       </div>
     </section>
 
-      <!-- ═══════════════ TESTIMONIALS CAROUSEL ═══════════════ -->
+      <!-- --------------- TESTIMONIALS CAROUSEL --------------- -->
       <section v-if="topReviews.length" class="py-14 md:py-20 bg-muted/20">
         <div class="container mx-auto px-6 max-w-6xl">
           <div class="text-center max-w-xl mx-auto mb-10">
@@ -231,7 +231,7 @@
         </div>
       </section>
 
-      <!-- ═══════════════ BLOG ═══════════════ -->
+      <!-- --------------- BLOG --------------- -->
       <section v-if="recentBlogs.length" class="py-14 md:py-20 bg-muted/30">
         <div class="container mx-auto px-6 max-w-5xl">
           <div class="text-center max-w-2xl mx-auto mb-10">
@@ -261,7 +261,7 @@
         </div>
       </section>
 
-      <!-- ═══════════════ FAQ ═══════════════ -->
+      <!-- --------------- FAQ --------------- -->
       <section v-if="servicesFaqs.length" class="py-14 md:py-20 bg-muted/30">
         <div class="container mx-auto px-6 max-w-3xl">
           <div class="text-center mb-10">
@@ -283,7 +283,7 @@
         </div>
       </section>
 
-    <!-- ═══════════════ REQUEST A QUOTE ═══════════════ -->
+    <!-- --------------- REQUEST A QUOTE --------------- -->
     <PageSplit v-bind="splitBlock" />
 
     <section class="py-14 md:py-20">
@@ -318,7 +318,7 @@
       </div>
     </section>
 
-    <!-- ═══════════════ CTA (MAROON) ═══════════════ -->
+    <!-- --------------- CTA (MAROON) --------------- -->
     <section class="py-14 md:py-20 bg-muted/30">
       <div class="container mx-auto px-6">
         <div class="relative bg-black rounded-2xl overflow-hidden">
@@ -341,7 +341,7 @@
       </div>
     </section>
 
-    <!-- ═══════════════ OTHER AREAS ═══════════════ -->
+    <!-- --------------- OTHER AREAS --------------- -->
     <PageImageCards v-bind="cardsBlock" />
 
     <section class="py-14 md:py-20">
@@ -396,6 +396,7 @@ import { blogImageUrl } from '@/lib/blogImages';
 import { useCmsStore } from '@/stores/cms';
 
 const serviceImageMap: Record<string, string> = {
+  'custom websites & web apps': svcCustomWeb,
   'custom web development': svcCustomWeb,
   'web development': svcCustomWeb,
   'custom web app development': svcCustomWeb,
@@ -403,37 +404,70 @@ const serviceImageMap: Record<string, string> = {
   'mobile app development': svcMobileApp,
   'mobile app': svcMobileApp2,
   'mobile development': svcMobileApp,
+  'online store development': svcEcommerce,
   'e-commerce development': svcEcommerce,
   'ecommerce development': svcEcommerce,
   'e-commerce': svcEcommerce,
+  'crm & erp systems': svcCrmErp,
   'crm & erp development': svcCrmErp,
   'crm & erp': svcCrmErp,
   'erp development': svcCrmErp,
   'crm development': svcCrmErp,
+  'system integration & apis': svcApi,
+  'api development & integration': svcApi,
   'api development': svcApi,
   'api integration': svcApi,
   'api': svcApi,
+  'business process automation': svcApi,
+  'software testing': svcApi,
+  'automation & testing': svcApi,
+  'automation': svcApi,
+  'testing': svcApi,
+  'business dashboards & reports': svcApi,
+  'business intelligence & analytics': svcApi,
+  'business intelligence': svcApi,
+  'audit trails & activity logs': svcCrmErp,
+  'audit trail development': svcCrmErp,
+  'audit trail': svcCrmErp,
+  'etims integration': svcApi,
+  'm-pesa integration': svcApi,
+  'mpesa integration': svcApi,
+  'whatsapp automation': svcPaidAds,
+  'ai assistants & chatbots': svcApi,
+  'seo & website analytics': svcSeo,
+  'seo optimization & google analytics': svcSeo,
   'seo optimization': svcSeo,
   'seo': svcSeo,
   'search engine optimization': svcSeo,
+  'google & social media ads': svcPaidAds,
+  'paid ads management': svcPaidAds,
   'paid ads': svcPaidAds,
   'paid advertising': svcPaidAds,
   'ppc': svcPaidAds,
   'digital marketing': svcPaidAds,
+  'website conversion improvement': svcCustomWeb,
+  'conversion rate optimization': svcCustomWeb,
+  'conversion rate': svcCustomWeb,
   'social media marketing': svcPaidAds,
-  'business intelligence': svcApi,
-  'automation': svcApi,
-  'testing': svcApi,
-  'devops': svcApi,
+  'social media marketing strategy': svcPaidAds,
+  'website maintenance & support': svcCustomWeb,
+  'website maintenance': svcCustomWeb,
+  'cloud hosting & devops': svcApi,
+  'cloud deployment & devops': svcApi,
   'cloud deployment': svcApi,
-  'audit trail': svcCrmErp,
+  'devops': svcApi,
+  'website & app speed optimisation': svcCustomWeb,
+  'website & app speed optimization': svcCustomWeb,
+  'performance optimization': svcCustomWeb,
+  'performance': svcCustomWeb,
   'cybersecurity': svcCrmErp,
+  'cybersecurity & data protection': svcCrmErp,
+  'data protection compliance': svcCrmErp,
   'data protection': svcCrmErp,
+  'ui/ux design': svcCustomWeb,
+  'ui/ux design & prototyping': svcCustomWeb,
   'ui/ux': svcCustomWeb,
   'ux design': svcCustomWeb,
-  'website maintenance': svcCustomWeb,
-  'conversion rate': svcCustomWeb,
-  'performance': svcCustomWeb,
 };
 
 function getServiceImage(service: any): string | undefined {
@@ -464,10 +498,10 @@ const filteredServices = computed(() => {
 });
 
 const otherAreas = [
-  { icon: '📦', label: 'Products', to: '/products' },
-  { icon: '💼', label: 'Bundles', to: '/bundles' },
-  { icon: '📝', label: 'Blog', to: '/blog' },
-  { icon: '📞', label: 'Contact', to: '/contact' },
+  { icon: '??', label: 'Products', to: '/products' },
+  { icon: '??', label: 'Bundles', to: '/bundles' },
+  { icon: '??', label: 'Blog', to: '/blog' },
+  { icon: '??', label: 'Contact', to: '/contact' },
 ];
 
 // Quote Form
@@ -515,7 +549,7 @@ const testimonialsAutoplay = {
 };
 
 const servicesFaqs = [
-  { question: 'What services does OmniviaTech offer?', answer: 'We offer a comprehensive range of technology services including custom software development, mobile app development, web development, cloud infrastructure, AI/ML solutions, cybersecurity, API integration, and digital marketing services. Each service is tailored to meet your specific business needs.' },
+  { question: 'What services does OmniviaTech offer?', answer: 'We offer custom websites and web apps, mobile app development, online stores, CRM & ERP systems, system integrations, M-Pesa and eTIMS integrations, automation, dashboards, SEO, ads, cloud hosting, cybersecurity, and more. Each service is tailored to your business needs.' },
   { question: 'How long does a typical project take?', answer: 'Project timelines vary based on scope and complexity. A simple website might take 4-8 weeks, while a complex enterprise application could take 3-6 months or longer. We use agile methodologies to provide regular updates and can break projects into phases for faster time-to-value.' },
   { question: 'What technologies does your team work with?', answer: 'Our team is proficient in modern web technologies (Vue.js, React, Angular), backend frameworks (Laravel, Node.js, Django), mobile platforms (iOS, Android, React Native), cloud platforms (AWS, Azure, GCP), and emerging technologies like AI/ML, blockchain, and IoT.' },
   { question: 'Do you provide ongoing support after project launch?', answer: 'Yes, we provide comprehensive post-launch support including bug fixes, performance optimization, security updates, and feature enhancements. We offer flexible support packages tailored to your business requirements.' },
@@ -562,12 +596,12 @@ const bentoBlock = {
   "statUnit": "+",
   "cards": [
     {
-      "icon": "💻",
+      "icon": "??",
       "title": "Build and Modernise",
       "text": "Custom websites, mobile apps, e-commerce stores and business systems designed around how your team actually works."
     },
     {
-      "icon": "📈",
+      "icon": "??",
       "title": "Grow and Optimise",
       "text": "SEO, paid ads, automation and analytics that bring in customers and help you make better decisions with your data."
     }
@@ -586,28 +620,28 @@ const splitBlock = {
   "statValue": "15",
   "statUnit": "+",
   "note": "Making every project count",
-  "statIcon": "🌍",
-  "noteIcon": "🚀"
+  "statIcon": "??",
+  "noteIcon": "??"
 };
 const cardsBlock = {
   "eyebrow": "Featured Solutions",
   "title": "Transform the Way Your Business Works",
   "items": [
     {
-      "icon": "🛒",
-      "title": "E-commerce Development",
+      "icon": "??",
+      "title": "Online Store Development",
       "text": "Online stores with M-Pesa and card payments that are built to sell.",
       "image": pageImg.svcEcommerce
     },
     {
-      "icon": "⚙",
-      "title": "API and Integrations",
+      "icon": "?",
+      "title": "System Integration & APIs",
       "text": "Connect your systems, payment gateways and third-party tools.",
       "image": pageImg.svcApi
     },
     {
-      "icon": "📊",
-      "title": "SEO and Digital Marketing",
+      "icon": "??",
+      "title": "SEO & Website Analytics",
       "text": "Get found on Google and turn visitors into paying customers.",
       "image": pageImg.svcSeo
     }

@@ -16,10 +16,17 @@ $statelessPage = [
     \App\Http\Middleware\HandleInertiaRequests::class,
 ];
 
+// Common URL aliases that often appear as 4xx in crawlers.
+Route::redirect('/home', '/', 301);
+Route::redirect('/index.html', '/', 301);
+Route::redirect('/index.php', '/', 301);
+Route::redirect('/case-study', '/case-studies', 301);
+Route::get('/case-study/{slug}', fn (string $slug) => redirect('/case-studies/' . $slug, 301))->withoutMiddleware($statelessPage);
+
 // Renamed blog posts: 301 old URLs to the new slug (once the post carries the new slug)
 Route::get('/blog/{slug}', function (Request $request, string $slug) {
     $new = config('redirects.blog_slugs')[$slug] ?? null;
-    if ($new && \App\Models\Blog::where('slug', $new)->exists()) {
+    if ($new && \App\Models\Blog::published()->where('slug', $new)->exists()) {
         return redirect('/blog/' . $new, 301);
     }
 

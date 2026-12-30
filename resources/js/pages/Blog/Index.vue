@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <PublicLayout>
     <router-link v-if="featured" :to="`/blog/${featured.slug}`" class="blog-feature group">
       <img :src="imageFor(featured)" :alt="featured.title" loading="eager" />
@@ -68,6 +68,13 @@
       </div>
     </section>
 
+    <section class="py-14 md:py-20 bg-background">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-foreground mb-4">Practical technology guides for Kenyan businesses</h2>
+        <p class="text-sm text-muted-foreground leading-relaxed mb-4">The OmniviaTech blog shares clear, practical advice on websites, custom software, mobile apps, cloud hosting, cybersecurity, automation and digital marketing. Our articles are written for business owners and teams in Nairobi and across Kenya who want to make better technology decisions.</p>
+        <p class="text-sm text-muted-foreground leading-relaxed">From choosing the right tech stack and protecting customer data under the Kenya Data Protection Act, to improving website speed, SEO and conversions, we cover the topics that help growing companies work smarter and reach more customers.</p>
+      </div>
+    </section>
     <PageSplit v-bind="splitBlock" />
 
     <PageImageCards v-bind="cardsBlock" />

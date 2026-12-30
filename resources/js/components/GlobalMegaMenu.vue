@@ -356,13 +356,13 @@ const megaOpen = ref<string | null>(null);
 const mobileExpanded = ref<string | null>(null);
 
 const serviceLinks = [
-  { to: '/services/custom-web-development', label: 'Custom Web Development', desc: 'Enterprise websites and portals', img: customWebDevelopmentImage },
+  { to: '/services/custom-web-development', label: 'Custom Websites & Web Apps', desc: 'Enterprise websites and portals', img: customWebDevelopmentImage },
   { to: '/services/mobile-app-development', label: 'Mobile App Development', desc: 'iOS and Android app solutions', img: mobileAppDevelopmentImage },
-  { to: '/services/e-commerce-development', label: 'E-commerce Development', desc: 'Stores and marketplaces', img: eCommerceDevelopmentImage },
+  { to: '/services/e-commerce-development', label: 'Online Store Development', desc: 'Stores and marketplaces', img: eCommerceDevelopmentImage },
   { to: '/services/crm-erp-development', label: 'CRM & ERP Development', desc: 'Business systems and automation', img: crmErpDevelopmentImage },
   { to: '/services/api-development-integration', label: 'API Integration', desc: 'Secure backend and integrations', img: apiDevelopmentImage },
   { to: '/services/seo-optimization-analytics', label: 'SEO Optimization & Analytics', desc: 'Boost organic traffic and search rankings', img: seoOptimizationImage },
-  { to: '/services/paid-ads-management', label: 'Paid Ads Management', desc: 'Strategic advertising across platforms', img: paidAdsImage },
+  { to: '/services/paid-ads-management', label: 'Google & Social Media Ads', desc: 'Strategic advertising across platforms', img: paidAdsImage },
 ];
 
 const solutionsLinks = [

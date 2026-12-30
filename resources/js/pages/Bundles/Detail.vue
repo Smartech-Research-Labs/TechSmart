@@ -45,6 +45,11 @@
               </div>
             </div>
 
+            <div class="bg-card border border-border rounded-2xl p-8">
+              <h2 class="text-xl font-bold text-foreground mb-3">How Our Bundles Work</h2>
+              <p class="text-sm text-muted-foreground leading-relaxed mb-3">Solution bundles from OmniviaTech combine related services and products into one clear package, so you get everything you need from a single team. We scope the work with you, confirm the deliverables and timeline, then handle delivery, launch and support.</p>
+              <p class="text-sm text-muted-foreground leading-relaxed">Bundles are a practical option for Kenyan businesses that want predictable pricing and fewer handoffs between providers. They can also be tailored if your requirements change, and every bundle includes guidance on setup, training and ongoing improvements.</p>
+            </div>
             <div v-if="bundle.items?.length" class="bg-card border border-border rounded-2xl p-8">
               <h2 class="text-xl font-bold text-foreground mb-4">Bundled Services &amp; Products</h2>
               <div class="grid sm:grid-cols-2 gap-3">
