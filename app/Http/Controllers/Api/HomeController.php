@@ -91,7 +91,7 @@ class HomeController extends Controller
 
             // Approved reviews / testimonials
             $reviews = Review::approved()
-                ->with('user:id,name')
+                ->with('user:id,name,company,position')
                 ->latest()
                 ->take(8)
                 ->get()
@@ -101,7 +101,8 @@ class HomeController extends Controller
                         'rating'    => $r->rating,
                         'comment'   => $r->content,
                         'user_name' => $r->user->name ?? 'Anonymous',
-                        'company'   => null,
+                        'position'  => $r->user->position ?? null,
+                        'company'   => $r->user->company ?? null,
                     ];
                 });
 

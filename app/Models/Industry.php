@@ -27,6 +27,18 @@ class Industry extends Model
         'is_active'     => 'boolean',
     ];
 
+    protected $appends = ['name', 'icon_url'];
+
+    public function getNameAttribute(): ?string
+    {
+        return $this->title;
+    }
+
+    public function getIconUrlAttribute(): ?string
+    {
+        return null;
+    }
+
     /**
      * Get media associated with this industry
      */

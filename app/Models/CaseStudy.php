@@ -22,6 +22,8 @@ class CaseStudy extends Model
         'industry',
         'service_id',
         'service_ids',
+        'product_id',
+        'product_ids',
         'challenge',
         'solution',
         'results',
@@ -46,6 +48,7 @@ class CaseStudy extends Model
     {
         return [
             'service_ids' => 'array',
+            'product_ids' => 'array',
             'metrics' => 'array',
             'technologies' => 'array',
             'is_published' => 'boolean',
@@ -67,6 +70,11 @@ class CaseStudy extends Model
     public function service(): BelongsTo
     {
         return $this->belongsTo(Service::class);
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
     }
 
     public function scopePublished($query)

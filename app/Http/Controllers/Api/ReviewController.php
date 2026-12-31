@@ -52,7 +52,7 @@ class ReviewController extends Controller implements HasMiddleware
         $limit = min(max((int) $request->query('limit', 8), 1), 20);
 
         $reviews = Review::approved()
-            ->with('user:id,name,company')
+            ->with('user:id,name,company,position')
             ->latest()
             ->limit($limit)
             ->get()
@@ -63,6 +63,7 @@ class ReviewController extends Controller implements HasMiddleware
                 'content' => $review->content,
                 'user_name' => $review->user?->name ?? 'Client',
                 'name' => $review->user?->name ?? 'Client',
+                'position' => $review->user?->position,
                 'company' => $review->user?->company,
                 'created_at' => $review->created_at,
             ]);

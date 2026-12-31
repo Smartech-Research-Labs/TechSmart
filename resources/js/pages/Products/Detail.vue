@@ -425,12 +425,6 @@
 import { computed, ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import heroLaptop from '@/../img/Laptop.webp';
-import svcApi from '@/../img/services/API Development.webp';
-import svcCrmErp from '@/../img/services/CRM & ERP Development.webp';
-import svcCustomWeb from '@/../img/services/Custom Web Development.webp';
-import svcEcommerce from '@/../img/services/E-commerece Development.webp';
-import svcMobileApp from '@/../img/services/Mobile App Development.webp';
-import svcSeo from '@/../img/services/SEO Optimization.webp';
 import heroLaptopDark from '@/../img/tech-background.webp';
 import heroTech7 from '@/../img/tech7.webp';
 import PageBento from '@/components/PageBento.vue';
@@ -539,8 +533,8 @@ async function fetchAdditionalData() {
     testimonials.value = product.value.reviews.map((r: any) => ({
       content: r.content || r.comment,
       name: r.user?.name || r.user_name || 'Anonymous',
-      position: r.position || '',
-      company: r.company || '',
+      position: r.user?.position || r.position || '',
+      company: r.user?.company || r.company || '',
     }));
   } else {
     testimonials.value = [];

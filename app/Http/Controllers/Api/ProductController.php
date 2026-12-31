@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Blog;
+use App\Models\CaseStudy;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -47,10 +48,16 @@ class ProductController extends Controller
             ->get()
             ->append('image_url');
 
-        // Case studies are linked to services (service_id / service_ids), not products —
-        // the case_studies table has no product columns, and querying them made every
-        // product page fail with a 500 ("Product Not Found" on the frontend).
-        $caseStudies = [];
+        // Case studies can be linked to products via product_id / product_ids.
+        $caseStudies = CaseStudy::published()
+            ->with('service:id,name,slug')
+            ->where(function ($q) use ($product) {
+                $q->where('product_id', $product->id)
+                  ->orWhereJsonContains('product_ids', (int) $product->id);
+            })
+            ->take(6)
+            ->get()
+            ->append('image_url');
 
         // Get related blog posts (matching product category or name)
         $relatedBlogs = Blog::published()

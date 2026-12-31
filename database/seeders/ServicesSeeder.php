@@ -528,7 +528,14 @@ class ServicesSeeder extends Seeder
         Service::query()->delete();
 
         foreach ($services as $serviceData) {
-            Service::create($serviceData);
+            $existing = Service::withTrashed()->where('slug', $serviceData['slug'])->first();
+            if ($existing) {
+                $existing->fill($serviceData);
+                if ($existing->trashed()) { $existing->restore(); }
+                $existing->save();
+            } else {
+                Service::create($serviceData);
+            }
         }
 
         echo "OK " . count($services) . " services seeded successfully!\n";

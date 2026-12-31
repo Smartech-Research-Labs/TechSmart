@@ -75,7 +75,7 @@
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div v-else class="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-accent/10">
-                <span class="text-4xl"><PageIcon :icon="iconMap[ind.icon] || '🏢'" /></span>
+                <span class="text-4xl"><PageIcon :icon="iconMap[ind.icon] || ind.icon || '💼'" /></span>
               </div>
             </div>
             <div class="p-4">
@@ -286,6 +286,18 @@ const iconMap: Record<string, string> = {
   Energy: '⚡',
   Government: '🏛️',
   Telecom: '📡',
+  Stethoscope: '🏥',
+  ShoppingBag: '🛒',
+  Landmark: '🏦',
+  GraduationCap: '🎓',
+  Truck: '🚚',
+  ShieldCheck: '🛡',
+  Factory: '🏭',
+  Briefcase: '💼',
+  Coffee: '🏨',
+  Building2: '🏢',
+  Sprout: '🌾',
+  HeartHandshake: '🤝',
 };
 
 // Testimonials & Blog

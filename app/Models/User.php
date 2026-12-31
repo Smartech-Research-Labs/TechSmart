@@ -30,6 +30,7 @@ class User extends Authenticatable
         'password',
         'phone',
         'company',
+        'position',
         'bio',
         'avatar',
         'date_of_birth',
